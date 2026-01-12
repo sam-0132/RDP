@@ -40,16 +40,16 @@ jobs:
           $password = "P@ssw0rd123!"
           
           # Create user using cmd.exe to avoid PowerShell restrictions
-          cmd.exe /c "net user SIR SAM $password /add /Y /expires:never"
-          cmd.exe /c "net localgroup administrators SIR SAM /add"
-          cmd.exe /c "net localgroup `"Remote Desktop Users`" SIR SAM /add"
+          cmd.exe /c "net user MICKEY $password /add /Y /expires:never"
+          cmd.exe /c "net localgroup administrators MICKEY /add"
+          cmd.exe /c "net localgroup `"Remote Desktop Users`" MICKEY /add"
           
           # Verify the user was created
           $userCheck = cmd.exe /c "net user MICKEY"
-          if ($userCheck -like "*User name*SIR SAM*") {
-              echo "RDP_CREDS=User: SIR SAM | Password: $password" >> $env:GITHUB_ENV
+          if ($userCheck -like "*User name*MICKEY*") {
+              echo "RDP_CREDS=User: MICKEY | Password: $password" >> $env:GITHUB_ENV
               Write-Host "✓ User created successfully!"
-              Write-Host "Username: SIR SAM"
+              Write-Host "Username: MICKEY"
               Write-Host "Password: $password"
           } else {
               Write-Error "User creation failed"
@@ -206,7 +206,7 @@ jobs:
       - name: Maintain Connection
         run: |
           Write-Host "`n=== RDP ACCESS INFORMATION ==="
-          Write-Host "Username: SIR SAM"
+          Write-Host "Username: MICKEY"
           Write-Host "Password: $(echo $env:RDP_CREDS)"
           
           if ($env:TAILSCALE_IP -and $env:TAILSCALE_IP -notin @("NO_KEY", "NOT_INSTALLED", "CONNECTING")) {
